@@ -2,6 +2,62 @@
 
 <!-- CHANGELOG:START -->
 
+## [1.46.1] - 2026-12-10
+
+### New features
+
+- **Forgot password (mobile and web)** – From the login screen, users can request a password reset link by entering their username. If the account has an email address, a reset link valid for one hour is sent; otherwise users are told to contact an administrator.
+
+- **Change password from the menu** – Logged-in users can change their password at any time from the header menu, without being forced into the "must reset" flow. A reminder of the active password rules (minimum length, complexity, history) is now shown next to the new password field, both when changing a password and when creating a new account.
+
+- **Return to the requested page after login** – When a session expires or a user is logged out, they are sent to the login page and automatically returned to the page they were on (or to the page they tried to open) once logged back in, instead of always landing on the home page.
+
+- **Document preview (Document Histories)** – Documents can now be previewed directly from the list and detail screens: PDF, images and text files are displayed in place, and ZPL shipping labels are rendered as a proper label preview (with a toggle to view the raw ZPL code) instead of only being downloadable.
+
+- **Seasonal decorations** – When enabled for a deployment, users can turn on festive decorations (Christmas, Halloween, Easter) for the header and side menu from their settings. Decorations appear automatically during the relevant period and are off by default.
+
+- **Equipment volume limit by dimensions** – Equipment can now have length, width, height and a dimension tolerance defined directly in the add/edit forms and shown in the list and detail screens, replacing the former "limit type" selector. Volume, box count and unit count limits now apply independently and simultaneously.
+
+- **Equipment type can be changed after creation** – The equipment type is now editable from the edit screen instead of being locked once set.
+
+- **Box/shipping unit volume column** – The Boxes and Shipping Units lists now show a computed volume column (in m³).
+
+### Improvements
+
+- **Clearer login error messages** – Login failures now show a meaningful message (from the server or a generic one) instead of a blank or broken error when the error code has no translation.
+
+- **Password policy settings** – Administrators can now configure password expiration duration and a default reset password (used when resetting a password for a user without an email address) directly from the Security settings screen.
+
+- **Reset/unlock warehouse worker password** – Resetting a worker's password now also unlocks a locked account, and clearly indicates whether a reset email was sent or whether a default password was applied.
+
+- **Date/time range filters** – Date range filters that include a time (e.g. on Document Histories) now cover the selected minutes fully and display consistently formatted date-time values in filter tags.
+
+- **Translations screen filters** – The Type, Language and Category filter lists on the Translations screen are now more complete and consistent, including a wildcard "all types" option.
+
+- **Equipment/delivery list filters and labels** – Delivery selection filters now show a clearer "pick from list" label distinct from the free-text name filter; equipment's "mono-product box" filter is now a simple yes/no toggle with a clearer label.
+
+- **Round launch** – Launching rounds now uses a dedicated action, improving reliability of the round-start process.
+
+- **Multi-language content labels** – Stock status, location category and other reference labels shown during scanning/picking workflows (mobile) are now consistently translated in the user's selected language instead of sometimes falling back to English.
+
+- **Searchable dropdowns** – Round calculation profile and equipment selection dropdowns in manual allocation modals are now searchable.
+
+### Fixes
+
+- **Picking wrong article on quantity entry** – Fixed an issue where, under specific conditions, the picking workflow could validate a movement against the wrong article when moving quickly between round lines, which could block a round from being closed.
+
+- **Mobile language setting conflicts** – Fixed an issue where switching language on mobile could fail or silently not persist, especially for users with many stored settings.
+
+- **Password reset completion** – Fixed an issue where, right after successfully changing a password, the user could still be redirected back to the reset-password page.
+
+- **Radio button crashes on optional screens** – Fixed crashes that could occur when location-related action buttons were used on screens that don't provide all the expected callbacks (e.g. pallet/reception movement screens).
+
+- **Empty locations and similar locations display** – Fixed incorrect or hardcoded "Picking"/"Stock" labels; these now correctly reflect the actual, translated location category.
+
+- **Pallet/reception movement screen crash** – Fixed a crash that could occur when the handling unit data was not yet fully loaded.
+
+- **Document history download reliability** – Fixed label downloads that silently failed for certain stored formats, and fixed oversized or garbled text in downloaded ZPL label PDFs due to incorrect sizing and character encoding.
+
 ## [1.46.0] - 2026-11-05
 
 ### New features
