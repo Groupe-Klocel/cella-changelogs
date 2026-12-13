@@ -2,6 +2,104 @@
 
 <!-- CHANGELOG:START -->
 
+## [2.35.0] - 2026-12-13
+
+### New features
+
+- **Password reset by email** – Warehouse workers with an email address can now request a self-service password reset link by email, valid for one hour, through a new "forgot password" flow. A code sent by email can also be typed directly at login instead of resetting the password outright, and administrators can issue a 15-minute reset code with its barcode. Workers without an email address still receive a configurable default password on reset.
+
+- **Screen customization via UI models** – Warehouses' back-office screens and side menu can now be customized without a front-end release, with standard/client/warehouse scoping, versioning, activation rules, and protection so that active (currently deployed) screen versions cannot be edited or deleted. Access to manage screens is properly restricted: only admins can manage shared "standard" screens, while integrators manage screens scoped to their own warehouse or client.
+
+- **Warehouse backup and restore** – Warehouses can now be backed up to a shared, cross-environment storage location and restored into an existing warehouse part-by-part (data, settings, users, roles, permissions, functions, documents, configuration), with configurable restore rules, archive handling, job tracking, and safeguards preventing destructive restores on production without explicit override. Administrators can keep a backup past its expiry date or delete it manually.
+
+- **New Integrator/Admin AI assistant** – A new conversational assistant is now available for integrators and admins, separate from the existing warehouse worker assistant. It covers functions, documents, screen customization, warehouse/client/worker/role management, configuration, execution history, log search, and warehouse backup/restore, with safe previews and explicit confirmation required before any write. Administrators can control per-account access, session duration and tool scope, and certain irreversible actions are blocked by default on production unless explicitly enabled.
+
+### Improvements
+
+- **Document audit trail with full logs** – Generated documents (single, merged, and batch) now keep a reference to their full execution log, so the complete log can be retrieved instead of only the last portion previously kept in the document history.
+
+- **Faster database writes** – Saving a record with no actual changes no longer triggers an unnecessary database write, improving overall responsiveness.
+
+- **Bulk counter reservation** – Operations that need many sequential numbers (for example, one per round) can now reserve several consecutive values at once instead of one at a time, speeding up batch operations.
+
+- **Stronger file download protection** – Downloading a stock-owner file now checks that the file truly belongs to that stock owner, preventing access to files belonging to other warehouses, clients, or integrators.
+
+- **Clearer error messages** – Error messages shown on failed create, update, or delete operations are now more informative and reliable.
+
+- **Sorting through related records** – Sorting a list by a field reached through a one-to-many relation can now be refined using filters on the related records, and records with no matching related rows sort as empty instead of causing confusion.
+
+- **Sorting by username** – Sorting lists by a username reached through a relation now correctly uses the username instead of an internal identifier.
+
+- **Sensitive fields better protected** – Secret fields such as access keys can no longer be used in filters, sorts, or aggregate functions, closing a way these values could be indirectly exposed.
+
+- **More reliable audit history and rollback** – Viewing an object's change history now always shows the complete record state rather than only the changed fields, and rolling back a transaction now correctly restores the full prior state, including custom fields.
+
+- **Longer-running functions supported** – Functions and documents run as background executions can now take up to 30 minutes, reducing failures on longer processes.
+
+- **IAM resilience for stock owners and integrators** – Creating a stock owner or integrator no longer fails entirely if AWS access management is unreachable; the account is created with default credentials instead, and partially-created cloud resources are cleaned up automatically on failure.
+
+- **Cleaner deletions** – Deleting an integrator or a warehouse now properly waits for and verifies completion before removing related cloud resources, avoiding orphaned data left behind by failed deletions.
+
+- **AI assistant guidance expanded** – The warehouse worker assistant's knowledge base has been substantially expanded and clarified, covering sorting, hooks and automations, cartography, configuration, and more, improving the accuracy of its answers.
+
+### Fixes
+
+- **Missing field values restored** – Several fields on loads and appointments, such as the second trailer license plate and second seal number, now correctly return their stored values instead of always appearing empty.
+
+- **Background functions no longer hold connections** – Long-running background functions now use their own database connections, preventing connection build-up during extended executions.
+
+- **Replay restriction for linked accounts** – Replaying a past function execution is now blocked when it was originally run by an admin or integrator signed in as a linked warehouse account, since that identity cannot be safely replayed. Users are advised to re-run the function instead.
+
+- **Email permission recognizes linked accounts** – The permission check for sending email across all domains now correctly applies to admins and integrators signed in as a linked warehouse account.
+
+## [2.34.4] - 2026-11-17
+
+### Improvements
+
+- **Long-running operations** – The system now allows more time before interrupting long-running searches or operations, reducing the risk of premature timeouts during heavy usage.
+
+## [2.34.3] - 2026-11-16
+
+### Improvements
+
+- **Faster global search (allFields)** – Searching lists by the general "all fields" filter is now much faster, especially when combined with another filter, and no longer risks running for an excessive amount of time in the background. Very long searches are now automatically stopped with a clear error message asking the user to refine their search instead of silently hanging.
+
+- **More resilient counter generation** – Document, movement and order numbering (counters) now have a dedicated, protected capacity so that a sudden burst of requests on one counter can no longer slow down or block other counters or other operations across the system.
+
+- **Clearer error on busy counters** – If a numbering counter is momentarily too busy to respond, the operation now fails quickly with an explicit error message instead of waiting indefinitely.
+
+- **Safer long-running searches and screens** – Overall database stability has been improved by automatically cancelling database operations that run far longer than expected, and by closing connections left open without activity, reducing the risk of system slowdowns affecting other users.
+
+- **More reliable import/export timing** – Data import and export operations now wait long enough for very large files to finish processing on the server side, reducing the chance of an import or export being wrongly reported as failed when it actually completed.
+
+### Fixes
+
+- **Undo (rollback) on records with custom fields** – Undoing a change is now reliable on records that have warehouse-specific custom fields. Previously, rolling back an update on such a record could fail outright, and custom field values were sometimes not correctly restored, including after deletions, bulk updates, or updates handled through automated workflows.
+
+- **Custom field values correctly tracked for undo** – Creating a record or performing a bulk update with custom field values can now always be undone afterwards. Previously, these changes were sometimes recorded in a way that made them impossible to roll back later.
+
+- **Empty JSON custom fields after undo** – Restoring a custom field of type JSON through undo no longer leaves it incorrectly marked as "not empty" when it should be empty.
+
+- **Global search with unusual numeric characters** – Searching with special numeric-looking characters (such as superscript digits) no longer causes list searches to fail; these are now simply treated as regular text.
+
+## [2.34.2] - 2026-11-08
+
+### Fixes
+
+- **Hook processing reliability** – A rare queue condition could cause a single internal request to accidentally lock an entire batch of pending automation hooks, leaving most of them stuck and silently unprocessed with no error trace. This is now corrected so that each request is handled individually, ensuring hooks tied to stock and order events (such as notifications, integrations, or automated actions) are no longer delayed or lost under this condition.
+
+## [2.34.1] - 2026-11-08
+
+### Improvements
+
+- **Faster hook processing under load** – Automated hooks (notifications, integrations, and other triggered actions) are now claimed more efficiently among the background workers, reducing wasted effort and processing hook requests significantly faster when volumes are high.
+
+- **Faster counter generation under load** – Numbers generated automatically on document creation (movement numbers, delivery numbers, load numbers, order numbers, etc.) are now issued noticeably faster when many warehouses or users are active at the same time, reducing wait times during busy periods.
+
+### Fixes
+
+- **Removed unused real-time audit feed** – An internal real-time change-tracking feed that was not used by any screen has been removed. This eliminates a source of slowdowns that could occasionally affect all warehouses at once during busy write activity.
+
 ## [2.34.0] - 2026-10-28
 
 ### New features
