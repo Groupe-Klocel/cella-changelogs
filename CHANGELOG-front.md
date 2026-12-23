@@ -2,6 +2,54 @@
 
 <!-- CHANGELOG:START -->
 
+## [1.46.2] - 2026-12-23
+
+### New features
+
+- **Packaging close/reopen** – A packaging (logistic unit) can now be closed and reopened directly from the article detail and the packagings list, instead of being deleted. A closed packaging is excluded from cubing calculations, and closing or reopening one offers to re-estimate the deliveries that use the article.
+
+- **Supplier code on cycle count screens** – During a cycle count, the supplier article code is now shown alongside the article information when available.
+
+### Improvements
+
+- **Cycle count feature entry** – Serial numbers and other article features entered during a cycle count are now recognised correctly regardless of how they were previously recorded, reducing cases where a previously counted item was not matched. Values entered in an earlier pass are now proposed again and remain editable, and empty date features no longer default to today's date.
+
+- **Cycle count quantities** – Quantity entry during a cycle count now requires a whole number of at least 1, instead of silently rounding up.
+
+- **Cycle count stock owner and status** – The stock owner and stock status entered in a previous pass are now proposed again when recounting the same content.
+
+- **Cycle count closing safety** – If a location was already closed by another terminal while being counted, the operator is now clearly informed and returned to the cycle count selection instead of getting stuck.
+
+- **Cycle count lifecycle** – Cancellation of a cycle count remains possible until it is validated (including a validated pass), and the cycle count list and detail pages now reflect closing/calculated/validated statuses more accurately. The obsolete manual "Start" action was removed from the cycle count detail page.
+
+- **Repacking weight suggestions** – When repacking or consolidating boxes, the suggested weight now updates immediately when a different packaging is selected, and is computed using the actual packaging (logistic unit) weight of each line rather than always using the article's base weight.
+
+- **Packing weight suggestions** – The suggested weight when closing a pack box now also accounts for each line's actual packaging weight, giving a more accurate default.
+
+- **Outbound box scanning** – Scanning a box during loading now gives clearer, more specific feedback: a cancelled box is identified as such, and other statuses (not ready, already loaded, dispatched) are reported precisely.
+
+- **Boxes and shipping units lists** – The "Boxes" and "Shipping units" screens now show all relevant handling units consistently, including boxes that have become detached from their cancelled handling unit, which were previously missing from the list.
+
+- **Box label printing** – The reference of the box(es) being printed is now included on the print confirmation/quantity screen.
+
+- **Delivery detail boxes list** – The boxes list on a delivery's detail page now reliably shows all its boxes, including ones left without a handling unit after cancellation.
+
+- **Picking and pick & pack header** – After closing a shipping box during picking or pick & pack, the round header no longer loses the article description and supplier code; this information is now preserved correctly.
+
+- **Form cancel / back navigation** – Cancelling an add/edit form (locations, blocks, cycle counts, loads, etc.) now returns the user to the actual page they came from (list or record detail), matching the behaviour of the back arrow, instead of always going to a fixed page.
+
+- **Location and block creation errors** – Error messages for invalid aisle/column/level/position values now display the specific field name and value involved, making it easier to understand what needs correcting.
+
+- **Delete/print locations by range** – The aisle, column, level and position selection lists used when deleting locations or printing location labels for a range now include every possible value in the block, even for large blocks, instead of only the first batch of locations.
+
+- **Cycle count creation form** – Hidden sections of the "Add cycle count" form (e.g. article, location, threshold, number of days) no longer leave stale values behind when switching cycle count type.
+
+### Fixes
+
+- **Error messages with details** – Backend validation messages that include extra details (such as a specific value or field) are now displayed correctly instead of showing a raw, untranslated code.
+
+- **Cycle count line label** – The handling unit name shown in the cycle count header no longer appears blank due to a display mapping error.
+
 ## [1.46.1] - 2026-12-10
 
 ### New features
