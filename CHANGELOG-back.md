@@ -2,6 +2,36 @@
 
 <!-- CHANGELOG:START -->
 
+## [2.35.4] - 2027-01-01
+
+### Fixes
+
+- **Missing labels on round launch** – Launching a round that generates many labels in a very short time no longer risks losing some of them due to the printing service being temporarily overloaded. All requested labels are now produced reliably.
+
+## [2.35.3] - 2026-12-27
+
+### Improvements
+
+- **Faster, more reliable data exports** – Exports now read data from a separate replica database instead of the main one. Large exports no longer compete with everyday operations for database resources, reducing the risk of slowdowns during busy periods.
+
+### Fixes
+
+- **Multi-part requests reading stale or conflicting data** – Fixed a rare issue where running several related updates together could cause one update to be silently lost while still being reported as successful.
+
+- **Filtered list searches failing on empty values** – Searches that included an empty ("no value") option alongside other filter criteria no longer fail; they now correctly return records matching either the empty condition or the other values.
+
+## [2.35.2] - 2026-12-15
+
+### Fixes
+
+- **Archived data access** – Requests to archived data now allow more time to connect before timing out, reducing failed lookups when the archive storage is resuming from a paused state.
+
+## [2.35.1] - 2026-12-14
+
+### Fixes
+
+- **Live updates on external sites** – Real-time data subscriptions (live updates on screens) no longer stop working when Cella is accessed from a different web address than the API itself, such as staging or client-specific front-end sites.
+
 ## [2.35.0] - 2026-12-13
 
 ### New features
